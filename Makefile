@@ -13,6 +13,9 @@ help: ## Display all available commands
 	@echo ""
 	@echo "$(BOLD)$(CYAN)--- Systemd Commands (Auto-Discovered) ---$(RESET)"
 	@grep -hE "$(HELP_RE)" systemd/Makefile | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "  $(CYAN)%-25s$(RESET) %s\n", $$1, $$2}'
+	@echo ""
+	@echo "$(BOLD)$(CYAN)--- Xfce Commands (Auto-Discovered) ---$(RESET)"
+	@grep -hE "$(HELP_RE)" xfce/Makefile | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "  $(CYAN)%-25s$(RESET) %s\n", $$1, $$2}'
 
 # --- Bootstrap ---
 STOW_IGNORE  := $(HOME)/.stow-global-ignore
@@ -46,3 +49,6 @@ uninstall-all: ## Remove all symlinks for all packages
 # --- Delegation ---
 theme-%: ## Run theme commands (e.g., make theme-on, make theme-check)
 	@$(MAKE) --no-print-directory -C systemd theme-$*
+
+xfce-%: ## Run Xfce commands (e.g., make xfce-panel, make xfce-panel-dump)
+	@$(MAKE) --no-print-directory -C xfce xfce-$*

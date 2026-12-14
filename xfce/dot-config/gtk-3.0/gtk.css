@@ -1,0 +1,5 @@
+/* Always-dark panel background and light text/symbolic icons */
+.xfce4-panel,
+.xfce4-panel .background {
+  background-color: #1e293b;
+}
