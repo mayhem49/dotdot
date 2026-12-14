@@ -2,11 +2,14 @@
 
 # Configuration: Set your preferred theme names here
 # Use 'xfconf-query -c xsettings -p /Net/ThemeName' to see your current one
-LIGHT_THEME="Adwaita"
-DARK_THEME="Adwaita-dark"
+LIGHT_THEME="Matcha-light-sea"
+DARK_THEME="Matcha-dark-sea"
 
-LIGHT_ICONS="Papirus-Light"
-DARK_ICONS="Papirus-Dark"
+#LIGHT_ICONS="Papirus-Light"
+#DARK_ICONS="Papirus-Dark"
+# base Papirus is better for always dark panel, which I prefer
+LIGHT_ICONS="Papirus"
+DARK_ICONS="Papirus"
 
 HOUR=$(date +%H)
 
